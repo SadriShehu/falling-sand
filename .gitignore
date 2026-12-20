@@ -19,3 +19,8 @@
 
 # Go workspace file
 go.work
+
+# Browser build
+/dist/
+
+.DS_Store

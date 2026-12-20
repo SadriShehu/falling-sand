@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Falling Sand</title>
+<meta name="description" content="A falling-sand sandbox written in Go, running in your browser.">
+<style>
+  html, body { height: 100%; margin: 0; background: #0e0f16; color: #e2e5ee; }
+  #status {
+    position: fixed; inset: 0; display: grid; place-items: center; padding: 2rem;
+    font: 16px/1.5 system-ui, sans-serif; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="status" role="status">Loading…</div>
+<script src="wasm_exec.js"></script>
+<script>
+  const status = document.getElementById("status");
+  const go = new Go();
+  WebAssembly.instantiateStreaming(fetch("falling-sand.wasm"), go.importObject)
+    .then(({ instance }) => {
+      status.remove();
+      return go.run(instance);
+    })
+    .catch((err) => {
+      console.error(err);
+      status.textContent = "The game couldn't start. It needs a browser with WebAssembly and WebGL.";
+      document.body.append(status);
+    });
+</script>
+</body>
+</html>
